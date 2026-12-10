@@ -1,6 +1,6 @@
 package app;
 import config.Database;
-import model.entites.Departmen;
+import model.entites.Department;
 
 import java.sql.Connection;
 
