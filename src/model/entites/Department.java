@@ -4,17 +4,17 @@ import java.io.Serial;
 import java.io.Serializable;
 import java.util.Objects;
 
-public class Departmen implements Serializable {
+public class Department implements Serializable {
 
     @Serial
     private static final long serialVersionUID = 1L;
     private  Integer id;
     private  String name;
 
-    public Departmen() {
+    public Department() {
     }
 
-    public Departmen(Integer id, String name) {
+    public Department(Integer id, String name) {
         this.id = id;
         this.name = name;
     }
@@ -38,7 +38,7 @@ public class Departmen implements Serializable {
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
-        Departmen that = (Departmen) o;
+        Department that = (Department) o;
         return Objects.equals(id, that.id);
     }
 
