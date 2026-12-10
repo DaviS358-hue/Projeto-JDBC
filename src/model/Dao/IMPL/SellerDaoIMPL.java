@@ -41,7 +41,20 @@ public class SellerDaoIMPL implements SellerDao {
 
     @Override
     public void update(Seller obj) {
+        try (PreparedStatement statement = this.conn.prepareStatement(
+                "UPDATE seller SET Email = ? WHERE Id = ?")) {
 
+            statement.setString(1, obj.getEmail());
+            statement.setInt(2, obj.getId());
+
+            int rows = statement.executeUpdate();
+            if (rows < 1) {
+                throw new DbException("Erro no Update: vendedor não encontrado.");
+            }
+
+        } catch (SQLException e) {
+            throw new DbException(e.getMessage());
+        }
     }
 
     @Override

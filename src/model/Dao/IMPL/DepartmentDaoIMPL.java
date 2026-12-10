@@ -19,7 +19,6 @@ public class DepartmentDaoIMPL implements DepartmentDao {
         this.conn = conn;
     }
 
-
     @Override
     public void insert(Department obj) {
         try (PreparedStatement preparedStatement = this.conn.prepareStatement(
@@ -35,11 +34,24 @@ public class DepartmentDaoIMPL implements DepartmentDao {
             throw new DbException("Erro no insert do departamento: " + e.getMessage());
         }
     }
+
     @Override
     public void update(Department obj) {
+        try (PreparedStatement statement = this.conn.prepareStatement(
+                "UPDATE department SET Name = ? WHERE Id = ?")) {
 
+            statement.setString(1, obj.getName());
+            statement.setInt(2, obj.getId());
+
+            int rows = statement.executeUpdate();
+            if (rows < 1) {
+                throw new DbException("Erro no Update: departamento não encontrado.");
+            }
+
+        } catch (SQLException e) {
+            throw new DbException(e.getMessage());
+        }
     }
-
     @Override
     public void deleteById(Integer id) {
         try(PreparedStatement preparedStatement = this.conn.prepareStatement("DELETE FROM department where Id = ?")){
@@ -51,7 +63,6 @@ public class DepartmentDaoIMPL implements DepartmentDao {
             throw new DbException("erro no método de deletar departamento: " + e.getMessage());
         }
     }
-
     @Override
     public Department findById(Integer id) {
         try(PreparedStatement prep = conn.prepareStatement("SELECT * from department where id = ? ")){
@@ -65,7 +76,6 @@ public class DepartmentDaoIMPL implements DepartmentDao {
             throw new RuntimeException(e);
         }
     }
-
     @Override
     public List<Department> findAll() {
         try(PreparedStatement statement = this.conn.prepareStatement("select * from department"); ResultSet resultSet = statement.executeQuery() ){
